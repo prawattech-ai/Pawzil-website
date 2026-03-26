@@ -13,11 +13,10 @@ export default function ShopifyProvider({ children }: { children: React.ReactNod
   }
 
   return (
-    <>
+    <shopify-store store-domain="https://pawzil-5.myshopify.com" public-access-token="4a615e356c795a29e4d5ede43e5fd702" country="US" language="en">
       {/* Global cart instance required for Shopify Storefront Web Components */}
-      {/* @ts-expect-error Shopify custom element */}
-      <shopify-cart id="cart" store="pawzil-5.myshopify.com" access-token="4a615e356c795a29e4d5ede43e5fd702"></shopify-cart>
+      <shopify-cart id="cart" access-token="4a615e356c795a29e4d5ede43e5fd702"></shopify-cart>
       {children}
-    </>
+    </shopify-store>
   );
 }
