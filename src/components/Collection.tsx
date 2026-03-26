@@ -67,7 +67,7 @@ export default function Collection() {
                   
                   <div className="relative z-20">
                     {/* @ts-expect-error Shopify custom element */}
-                    <shopify-context type="product" handle={product.handle} access-token="4a615e356c795a29e4d5ede43e5fd702">
+                    <shopify-context type="product" handle={product.handle} store="pawzil-5.myshopify.com" access-token="4a615e356c795a29e4d5ede43e5fd702">
                       <template dangerouslySetInnerHTML={{
                         __html: `<button class="rounded bg-brand-red px-6 py-2 font-bebas text-xl tracking-wider text-white transition-opacity hover:opacity-90" onclick="document.getElementById('cart').addLine(event).showModal();">ADD TO CART</button>`
                       }} />
