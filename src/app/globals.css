@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-background: #080808;
+  --color-brand-surface: #0F0F0F;
+  --color-brand-red: #E8000D;
+  --color-brand-gold: #C9A84C;
+  --color-brand-text-primary: #FFFFFF;
+  --color-brand-text-secondary: #9A9A9A;
+  --color-brand-text-muted: #4A4A9A;
+  --font-bebas: var(--font-bebas);
+  --font-inter: var(--font-inter);
+}
+
+/* Base styles for dark theme */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
+  --background: #080808;
+  --foreground: #FFFFFF;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-brand-text-primary);
+  background: var(--color-brand-background);
+  font-family: var(--font-inter);
+  cursor: none; /* Hide default cursor */
+}
+
+/* Ensure mobile retains native cursor where touch is primary */
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-red);
 }
